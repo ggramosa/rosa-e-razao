@@ -226,15 +226,6 @@ footer small{flex-basis:100%;font-size:13px;color:var(--soft)}
       <div><div class="sh"><h2>Instagram</h2></div><div class="aside" id="lastig"></div></div>
     </div>
   </div></div>
-
-  <div class="band"><div class="wrap">
-    <div class="two">
-      <div><div class="sh"><h2>Podcasts</h2><a href="#trabalhos" data-f="Podcast">Todos os episódios</a></div><div class="mirrors" id="pods"></div></div>
-      <div><div class="sh"><h2>Spotify</h2></div>
-        <div class="aside" id="spot"><p>Todos os episódios em um lugar só. Siga o perfil para ouvir quando sair um novo.</p><a class="btn" id="spot-btn" href="https://open.spotify.com/">Ouvir no Spotify</a></div>
-      </div>
-    </div>
-  </div></div>
 </section>
 
 <section class="view" id="v-sobre">
@@ -411,9 +402,6 @@ $('temas').innerHTML=TEMAS.map((t,i)=>`<a class="tema" href="#trabalhos" data-te
 const SOC=[['Instagram','instagram',0],['Twitter','twitter',1],['TikTok','tiktok',3],['YouTube','youtube',5]];
 $('socials').innerHTML=SOC.map(([n,k,i])=>`<a class="prof" href="${LINKS[k]}"><div class="fm">${cv(n,i,'rosa')}</div><em>Seguir no ${n}</em></a>`).join('');
 $('lastig').innerHTML=`<a href="${LINKS.instagram}" class="fm" style="text-decoration:none">${cv('Ficção ou realidade?',4,'rosa','sq')}</a><p>Separamos cinco cenas de filmes e contamos o que a ciência diz sobre cada uma.</p><a class="btn ghost" href="${LINKS.instagram}">Ver no Instagram</a>`;
-$('spot').insertAdjacentHTML('afterbegin',`<div class="fm">${cv('Rosa &amp; Razão',0,'mic','wide')}</div>`);
-$('spot-btn').href=LINKS.spotify;
-$('pods').innerHTML=W.filter(w=>w.tipo==='Podcast').map((p,i)=>{const [ep,t]=p.t.split(': ');return `<a class="mirror" href="${LINKS.spotify}"><div class="fm"><div class="cv" style="--a:${P[[0,1,3][i]]}"><span></span>${ic('mic')}<span>${ep}</span></div></div><b>${t}</b><small>${p.d}</small></a>`}).join('');
 
 $('valores').innerHTML=[['Curiosidade','Toda pergunta merece ser levada a sério, das mais simples às mais estranhas.'],['Rigor','Checamos fontes e explicamos de onde vem cada informação.'],['Acolhimento','Aqui ninguém precisa saber tudo para participar.'],['Imaginação','A ficção é uma porta de entrada para a ciência, não o contrário dela.']].map(([h,p])=>`<div class="card"><h3>${h}</h3><p>${p}</p></div>`).join('');
 
