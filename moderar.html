@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Moderar o mural · Rosa & Razão</title>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FFFBE2,#1c1317);--paper:light-dark(#fff,#271b21);--ink:light-dark(#2b1a22,#f7e6ee);--soft:light-dark(#6e5862,#c9adb9);--rose:light-dark(#c42f5a,#FF92B9);--line:light-dark(#FFBED6,#4a3040);--blush:light-dark(#FFDCEC,#2f1f28);--btn-ink:light-dark(#fff,#1c1317)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:24px 16px 64px}
+:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.brand{font:400 36px/1.2 "Pinyon Script",cursive;color:var(--rose);text-decoration:none}
+h1{font:italic 600 34px/1.1 "Cormorant Garamond",Georgia,serif;margin:12px 0 20px}
+h2{font:italic 600 26px/1.1 "Cormorant Garamond",Georgia,serif;margin:36px 0 14px}
+form{display:grid;gap:12px;max-width:360px}label{display:grid;gap:6px;font-weight:500}
+input{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:2px;padding:10px 12px;min-height:46px;width:100%}
+button{min-height:44px;padding:0 20px;border:1px solid var(--rose);border-radius:2px;background:var(--rose);color:var(--btn-ink);font:600 14px Montserrat,system-ui,sans-serif;cursor:pointer}
+button.ghost{background:transparent;color:var(--rose)}button:disabled{opacity:.5;cursor:default}
+#status{min-height:1.6em;margin:12px 0 0;color:var(--soft)}
+.lista{display:grid;gap:14px}.post{background:var(--paper);border:1px solid var(--line);padding:16px 18px}
+.post header{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:13px;color:var(--soft)}
+.post b{font:600 19px "Cormorant Garamond",Georgia,serif;color:var(--ink);overflow-wrap:anywhere}
+.post p{margin:8px 0 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.acoes{display:flex;flex-wrap:wrap;gap:10px}
+.vazio{border:1px dashed var(--line);background:var(--paper);padding:24px;text-align:center;color:var(--soft);margin:0}
+</style>
+</head>
+<body>
+<main>
+  <a class="brand" href="/">Rosa &amp; Razão</a>
+  <h1>Moderar o mural</h1>
+  <form id="entrar">
+    <label for="senha">Senha da moderação<input id="senha" type="password" required autocomplete="current-password"></label>
+    <button type="submit">Entrar</button>
+  </form>
+  <p id="status" role="status"></p>
+  <div id="painel" hidden>
+    <button class="ghost" id="atualizar" type="button">Atualizar</button>
+    <h2 id="t-fila"></h2><div class="lista" id="fila"></div>
+    <h2 id="t-mural"></h2><div class="lista" id="mural"></div>
+  </div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+let senha = ''; // só na memória: ao fechar ou recarregar a página, é preciso entrar de novo
+
+const ERROS = {
+  401: 'Senha incorreta.',
+  429: 'Muitas tentativas. Espere 15 minutos e tente de novo.',
+  503: 'A moderação ainda não foi configurada: faltam o banco ou a variável MURAL_SENHA na Vercel.'
+};
+const FEITO = { aprovar: 'Mensagem publicada no mural.', recusar: 'Mensagem recusada e apagada.', apagar: 'Mensagem apagada do mural.' };
+
+// textContent em tudo: o que a pessoa escreveu nunca vira código na página
+const el = (tag, props = {}, ...filhos) => { const e = Object.assign(document.createElement(tag), props); e.append(...filhos); return e; };
+
+const cartao = (p, acoes) => el('article', { className: 'post' },
+  el('header', {}, el('b', { textContent: p.nome }), el('span', { textContent: p.tipo }),
+    el('time', { textContent: new Date(p.at).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) })),
+  el('p', { textContent: p.msg }),
+  el('div', { className: 'acoes' }, ...acoes.map(([texto, acao, classe]) => el('button', {
+    type: 'button', textContent: texto, className: classe || '',
+    onclick: () => { if (acao === 'aprovar' || confirm(texto + ' a mensagem de ' + p.nome + '? Não dá para desfazer.')) pedir(acao, p.id); }
+  }))));
+
+const mostrar = ({ fila, mural }) => {
+  $('t-fila').textContent = 'Esperando aprovação (' + fila.length + ')';
+  $('t-mural').textContent = 'No mural (' + mural.length + ')';
+  const lista = (id, itens, acoes, vazio) => $(id).replaceChildren(...(itens.length
+    ? itens.map(p => cartao(p, acoes)) : [el('p', { className: 'vazio', textContent: vazio })]));
+  lista('fila', fila, [['Aprovar', 'aprovar'], ['Recusar', 'recusar', 'ghost']], 'Nenhuma mensagem esperando.');
+  lista('mural', mural, [['Apagar', 'apagar', 'ghost']], 'Nenhuma mensagem publicada.');
+  $('entrar').hidden = true;
+  $('painel').hidden = false;
+};
+
+async function pedir(acao, id) {
+  const botoes = document.querySelectorAll('button');
+  botoes.forEach(b => { b.disabled = true; });
+  $('status').textContent = 'Carregando…';
+  try {
+    const r = await fetch('/api/moderacao', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ senha, acao, id })
+    });
+    if (!r.ok) { $('status').textContent = ERROS[r.status] || 'Não deu certo agora. Tente de novo.'; return; }
+    mostrar(await r.json());
+    $('status').textContent = FEITO[acao] || '';
+  } catch {
+    $('status').textContent = 'Sem conexão. Tente de novo.';
+  } finally {
+    botoes.forEach(b => { b.disabled = false; });
+  }
+}
+
+$('entrar').addEventListener('submit', e => { e.preventDefault(); senha = $('senha').value; pedir('listar'); });
+$('atualizar').addEventListener('click', () => pedir('listar'));
+</script>
+</body>
+</html>
