@@ -1,5 +1,6 @@
 {
   "name": "rosa-e-razao",
   "private": true,
+  "scripts": { "test": "node --test tests/mural.test.js" },
   "engines": { "node": ">=18" }
 }

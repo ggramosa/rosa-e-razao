@@ -271,14 +271,14 @@ footer small{flex-basis:100%;font-size:13px;color:var(--soft)}
 </section>
 
 <section class="view" id="v-comunidade">
-  <div class="ph dam"><div class="wrap"><div class="cart"><h1>Comunidade</h1><p>Deixe sua opinião, uma ideia ou um comentário sobre o projeto, ou peça ajuda com algum tema. Tudo aparece no mural.</p></div></div></div>
+  <div class="ph dam"><div class="wrap"><div class="cart"><h1>Comunidade</h1><p>Deixe sua opinião, uma ideia ou um comentário sobre o projeto, ou peça ajuda com algum tema. As mensagens aparecem no mural depois de aprovadas.</p></div></div></div>
   <div class="band"><div class="wrap mural">
     <div class="card">
       <form id="c-form">
         <label for="c-nome">Seu nome ou apelido<input id="c-nome" maxlength="40" required autocomplete="nickname"></label>
         <label for="c-tipo">Tipo de mensagem<select id="c-tipo"><option>Opinião</option><option>Ideia</option><option>Comentário</option><option>Pedido de ajuda</option></select></label>
         <label for="c-msg">Mensagem<textarea id="c-msg" maxlength="800" required></textarea></label>
-        <button class="btn" id="c-send" type="submit">Publicar no mural</button>
+        <button class="btn" id="c-send" type="submit">Enviar para o mural</button>
         <p id="c-status" role="status"></p>
       </form>
     </div>
@@ -473,9 +473,9 @@ if(window.claude?.use){
 }else off('O mural funciona quando o site está publicado.');
 $('c-form').addEventListener('submit',async e=>{e.preventDefault();if(!db&&!WEB)return;
  const nome=$('c-nome').value.trim(),msg=$('c-msg').value.trim(),tipo=$('c-tipo').value;if(!nome||!msg)return;
- $('c-send').disabled=true;st.textContent='Publicando…';
- try{if(WEB){const r=await fetch('/api/mural',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nome,msg,tipo})});if(r.status===429){st.textContent='Espere alguns segundos antes de publicar de novo.';$('c-send').disabled=false;return}if(!r.ok)throw 0;const j=await r.json();M.posts=j.posts||M.posts;drawMural()}else{const id=Date.now().toString(36)+Math.random().toString(36).slice(2,7);await db.doc('posts/'+id).set({nome,msg,tipo,at:Date.now()})}$('c-msg').value='';st.textContent='Publicado no mural.'}
- catch(err){st.textContent=WEB?'Não deu para publicar agora. Tente de novo em instantes.':'Não deu para publicar. Só membros com permissão de contribuir podem escrever no mural.'}
+ $('c-send').disabled=true;st.textContent='Enviando…';
+ try{if(WEB){const r=await fetch('/api/mural',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nome,msg,tipo})});if(r.status===429){st.textContent='Espere alguns segundos antes de publicar de novo.';$('c-send').disabled=false;return}if(!r.ok)throw 0}else{const id=Date.now().toString(36)+Math.random().toString(36).slice(2,7);await db.doc('posts/'+id).set({nome,msg,tipo,at:Date.now()})}$('c-msg').value='';st.textContent=WEB?'Recebemos sua mensagem! Ela aparece no mural depois de aprovada.':'Publicado no mural.'}
+ catch(err){st.textContent=WEB?'Não deu para enviar agora. Tente de novo em instantes.':'Não deu para publicar. Só membros com permissão de contribuir podem escrever no mural.'}
  $('c-send').disabled=false});
 }
 </script>
