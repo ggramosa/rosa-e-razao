@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rosa & Razão</title>
+<meta name="description" content="Rosa & Razão: comunidade de garotas que falam de ciência, mulheres na STEM e ficção.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#FFFBE2,#1c1317);--paper:light-dark(#fff,#271b21);--ink:light-dark(#2b1a22,#f7e6ee);--soft:light-dark(#6e5862,#c9adb9);
+--rose:light-dark(#E34A74,#FF92B9);--line:light-dark(#FFBED6,#4a3040);--blush:light-dark(#FFDCEC,#2f1f28);--butter:light-dark(#FFF8CB,#2b2519);
+--wall:light-dark(#FFDCEC,#33212b);--damk:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.05));--wain:light-dark(#fff,#2a1d23);--panel:light-dark(#FFDCEC,#3a2833);--btn-ink:light-dark(#fff,#1c1317)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Montserrat,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:max(4vw,16px)}
+
+/* header */
+header.top{background:var(--paper);border-top:3px solid var(--rose);border-bottom:1px solid var(--line);z-index:5}
+@media(min-width:900px){header.top{position:sticky;top:0}}
+.bar{display:flex;align-items:center;gap:12px 20px;justify-content:space-between;min-height:68px;flex-wrap:wrap}
+.brand{font-family:"Pinyon Script",cursive;font-size:36px;line-height:1;color:var(--rose);text-decoration:none;padding-block:10px}
+nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 10px;text-decoration:none;font:600 18px/1 "Cormorant Garamond",Georgia,serif;color:var(--soft)}
+nav a::before{content:"";width:5px;height:5px;transform:rotate(45deg);border:1px solid var(--rose)}
+nav a:hover,nav a[aria-current=page]{color:var(--rose)}
+nav a[aria-current=page]::before{background:var(--rose)}
+@media(max-width:720px){.bar{justify-content:center}nav{width:100%}}
+
+.dam{background-color:var(--wall);background-image:var(--damask);background-size:120px 160px}
+
+/* hero */
+.wall{border-bottom:1px solid var(--line)}
+#wall{width:100%;height:auto;max-width:1440px;margin:0 auto}
+#wall a{cursor:pointer}
+#wall a:hover .cov{opacity:.85}
+#ed{margin:0 0 8px}#ed summary{list-style:none;margin:0 auto;width:max-content}#ed summary::-webkit-details-marker{display:none}#ed form{background:var(--paper);border:1px solid var(--line);padding:18px;margin-top:12px}.edrows{display:grid;gap:10px;margin:14px 0}.edrow{display:grid;grid-template-columns:28px minmax(0,1.3fr) minmax(0,1fr);gap:8px;align-items:center}.edrow b{color:var(--rose);font:600 18px "Cormorant Garamond",serif}@media(max-width:600px){.edrow{grid-template-columns:24px minmax(0,1fr)}.edrow input:last-child{grid-column:2}}
+.note{font-size:13px;color:var(--soft);text-align:center;margin:0;padding:12px 16px}
+
+/* section heads, like the reference */
+.band{padding-block:clamp(36px,5vw,64px)}
+.sh{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:0 0 26px;padding:0 0 6px 22px;border-bottom:1px solid var(--line)}
+.sh::before{content:"";position:absolute;left:0;top:4px;width:14px;height:14px;border-left:2px solid var(--rose);border-top:2px solid var(--rose)}
+.sh::after{content:"";position:absolute;left:0;right:0;bottom:-6px;border-bottom:1px dotted var(--rose);opacity:.6}
+.sh h2{margin:0;font:italic 600 clamp(30px,3.6vw,36px)/1.05 "Cormorant Garamond",Georgia,serif;color:var(--ink)}
+.sh a{font-size:14px;font-weight:500;color:var(--rose);text-decoration:none;padding:10px 0}
+.sh a:hover{text-decoration:underline}
+.two{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,1fr);gap:clamp(24px,3.5vw,48px)}
+@media(max-width:880px){.two{grid-template-columns:minmax(0,1fr)}}
+.orn{display:flex;align-items:center;gap:12px;justify-content:center;margin:0 auto 16px;max-width:260px}
+.orn::before,.orn::after{content:"";flex:1;border-top:1px solid var(--line)}
+.orn i{width:8px;height:8px;transform:rotate(45deg);background:var(--rose)}
+
+/* intro */
+.intro{text-align:center}
+.intro h1{font:italic 500 clamp(36px,5vw,50px)/1.08 "Cormorant Garamond",Georgia,serif;margin:0 auto 14px;max-width:20ch}
+.intro p{margin:0 auto 14px;max-width:60ch;color:var(--soft)}
+.intro .mis{margin:28px auto 0;max-width:640px;background:var(--paper);border:1px solid var(--line);outline:1px solid var(--line);outline-offset:-8px;padding:26px 34px}
+.intro .mis b{display:block;font:italic 600 22px "Cormorant Garamond",Georgia,serif;color:var(--rose);margin-bottom:4px}
+.intro .mis p{margin:0;color:var(--ink)}
+.acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;border-radius:2px;background:var(--rose);color:var(--btn-ink);font:600 14px Montserrat,system-ui,sans-serif;text-decoration:none;border:1px solid var(--rose);cursor:pointer}
+.btn:hover{filter:brightness(1.06)}
+.btn.ghost{background:transparent;color:var(--rose)}
+.btn.ghost:hover{background:var(--blush)}
+
+/* frame + cover */
+.fm{display:block;padding:11px;background:linear-gradient(135deg,#fff 0%,#FFFBE2 35%,#efe4cc 70%,#fff 100%);border:1px solid #d8ccb6;box-shadow:0 5px 14px rgba(120,70,60,.13)}
+.fm>.cv{box-shadow:0 0 0 1px #d8ccb6,0 0 0 4px #fff,0 0 0 5px #e6dac4}
+.cv{aspect-ratio:4/5;background:var(--a);display:grid;grid-template-rows:auto 1fr auto;justify-items:center;align-items:center;text-align:center;padding:14px 12px;color:#3a1426;border:1px solid #fff;outline:1px solid rgba(227,74,116,.3);outline-offset:-7px}
+.cv small{font:20px/1 "Pinyon Script",cursive;color:#E34A74}
+.cv svg{width:min(38%,64px);color:#E34A74}
+.cv span{font:600 18px/1.15 "Cormorant Garamond",Georgia,serif}
+.cv.wide{aspect-ratio:16/10}.cv.sq{aspect-ratio:1}
+
+/* news */
+.news{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px}
+@media(max-width:620px){.news{grid-template-columns:minmax(0,1fr)}}
+.feat h3{font:600 24px/1.2 "Cormorant Garamond",Georgia,serif;margin:14px 0 4px}
+.meta{font-size:13px;color:var(--soft)}
+.feat p{margin:6px 0 0;font-size:15px}
+.mini{display:grid;align-content:start}
+.mini a{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;text-decoration:none;align-items:center;padding:12px 0;border-bottom:1px dotted var(--line)}
+.mini a:first-child{padding-top:0}
+.mini .fm{padding:6px}
+.mini .cv{aspect-ratio:1;padding:6px;grid-template-rows:1fr}.mini .cv small,.mini .cv span{display:none}.mini .cv svg{width:56%}
+.mini b{display:block;font:600 18px/1.2 "Cormorant Garamond",Georgia,serif}
+.item:hover b,.feat:hover h3,.mini a:hover b{color:var(--rose)}
+.side{display:grid;gap:10px;align-content:start}
+.tema{display:flex;justify-content:space-between;align-items:baseline;gap:8px;text-decoration:none;background:var(--paper);border:1px solid var(--line);padding:12px 14px}
+.tema b{font:600 18px/1.2 "Cormorant Garamond",Georgia,serif}
+.tema small{font-size:13px;color:var(--soft);flex:none}
+.tema:hover{border-color:var(--rose)}.tema:hover b{color:var(--rose)}
+
+/* social */
+.socials{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media(max-width:620px){.socials{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.prof{text-decoration:none;display:block;text-align:center}
+.prof .cv{aspect-ratio:3/4}
+.prof .cv span{font:400 clamp(24px,2.6vw,30px)/1 "Pinyon Script",cursive;color:#E34A74}
+.prof em{display:block;font-style:normal;font-size:14px;margin-top:10px;color:var(--soft)}
+.prof:hover em{color:var(--rose)}
+.aside{background:var(--paper);border:1px solid var(--line);padding:18px;display:grid;gap:12px;align-content:start}
+.aside p{margin:0;font-size:15px}
+.aside .btn{justify-self:start}
+
+/* podcast mirrors */
+.mirrors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+@media(max-width:560px){.mirrors{grid-template-columns:minmax(0,1fr)}.mirror{max-width:240px;margin-inline:auto}}
+.mirror{text-decoration:none;text-align:center;display:block}
+.mirror .fm{border-radius:50% 50% 4px 4px/30% 30% 4px 4px;padding:11px}
+.mirror .cv{border-radius:50% 50% 2px 2px/30% 30% 2px 2px;aspect-ratio:3/4;grid-template-rows:1fr auto 1fr;outline:0}
+.mirror .cv span{font:400 34px/1 "Pinyon Script",cursive;color:#E34A74}
+.mirror b{display:block;font:600 19px/1.2 "Cormorant Garamond",Georgia,serif;margin-top:12px}
+.mirror small{font-size:13px;color:var(--soft)}
+.mirror:hover b{color:var(--rose)}
+
+/* pages */
+.view{display:none}.view.on{display:block}
+.ph{padding-block:clamp(40px,7vw,80px);text-align:center}
+.cart{display:inline-block;max-width:640px;background:var(--paper);padding:26px clamp(22px,5vw,48px);border:1px solid var(--line);outline:1px solid var(--line);outline-offset:-8px;box-shadow:0 6px 20px rgba(150,60,90,.10)}
+.cart h1{font:italic 500 clamp(38px,5vw,50px)/1.05 "Cormorant Garamond",Georgia,serif;margin:0 0 8px}
+.cart p{margin:0;color:var(--soft)}
+.back{display:inline-flex;align-items:center;min-height:40px;font-size:14px;color:var(--rose);text-decoration:none}
+.prose{max-width:66ch}
+.prose h2{font:italic 600 30px/1.1 "Cormorant Garamond",Georgia,serif;margin:0 0 8px;color:var(--rose)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:24px}
+.card{background:var(--paper);border:1px solid var(--line);padding:22px}
+.card h3{margin:0 0 6px;font:600 22px/1.2 "Cormorant Garamond",Georgia,serif;color:var(--rose)}
+.card p{margin:0;color:var(--soft);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:24px}
+.item{text-decoration:none;display:block}
+.item b{display:block;font:600 19px/1.2 "Cormorant Garamond",Georgia,serif;margin-top:12px}
+.item small{display:block;font-size:13px;color:var(--soft);margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.chip{min-height:40px;padding:0 16px;border-radius:20px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:500 14px Montserrat,system-ui,sans-serif;cursor:pointer}
+.chip:hover{border-color:var(--rose)}
+.chip[aria-pressed=true]{background:var(--blush);border-color:var(--rose);color:var(--rose)}
+.lbl{font:italic 600 18px "Cormorant Garamond",Georgia,serif;color:var(--soft);margin:0 0 6px}
+.setor{text-decoration:none;display:grid;grid-template-columns:minmax(0,110px) minmax(0,1fr);gap:18px;align-items:center;background:var(--paper);border:1px solid var(--line);padding:14px}
+.setor:hover{border-color:var(--rose)}
+.setor h3{margin:0 0 4px;font:600 22px/1.15 "Cormorant Garamond",Georgia,serif}
+.setor p{margin:0;font-size:14px;color:var(--soft)}
+.setor .go{display:inline-block;margin-top:6px;font-size:14px;color:var(--rose)}
+.lead{display:grid;gap:14px}
+.pessoa{display:flex;gap:14px;align-items:center;background:var(--paper);border:1px solid var(--line);padding:14px}
+.av{flex:none;width:60px;height:60px;border-radius:50%;background:var(--blush);border:4px solid #fff;box-shadow:0 0 0 1px #D9D9D9}
+.pessoa b{display:block;font:600 20px "Cormorant Garamond",Georgia,serif}
+.pessoa i{color:var(--soft);font-size:14px}
+ul.do{margin:0;padding-left:20px}ul.do li{margin:6px 0}
+ul.do li::marker{color:var(--rose)}
+
+/* mural */
+.mural{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,3.5vw,44px);align-items:start}
+@media(max-width:820px){.mural{grid-template-columns:minmax(0,1fr)}}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-size:14px;font-weight:500}
+input,select,textarea{font:16px Montserrat,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:2px;padding:11px 12px;min-height:46px;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--rose);outline:0}
+textarea{min-height:120px;resize:vertical}
+#c-status{font-size:14px;color:var(--soft);min-height:1.4em;margin:0}
+.posts{display:grid;gap:14px}
+.post{background:var(--paper);border:1px solid var(--line);padding:16px 18px}
+.post div{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}
+.post b{font:600 19px "Cormorant Garamond",Georgia,serif}
+.tag{font-size:13px;padding:1px 10px;border-radius:12px;background:var(--butter);color:var(--ink)}
+.post time{font-size:13px;color:var(--soft);margin-left:auto}
+.post p{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.empty{background:var(--paper);border:1px dashed var(--line);padding:28px;text-align:center;color:var(--soft)}
+
+/* bio */
+.bio{max-width:480px;margin:0 auto;text-align:center;display:grid;gap:12px;background:var(--paper);padding:32px clamp(18px,5vw,40px);border:1px solid var(--line);outline:1px solid var(--line);outline-offset:-8px}
+.bio h1{font:400 50px/1.05 "Pinyon Script",cursive;margin:0;color:var(--rose)}
+.bio p{margin:0 0 8px;color:var(--soft)}
+.bio .btn{width:100%;min-height:50px}
+.bio h2{font:italic 600 20px "Cormorant Garamond",Georgia,serif;color:var(--soft);margin:12px 0 0}
+
+footer{border-top:3px double var(--line);padding-block:34px;background:var(--paper)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between}
+footer .brand{font-size:40px}
+footer small{flex-basis:100%;font-size:13px;color:var(--soft)}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#inicio">Rosa &amp; Razão</a>
+    <nav id="nav" aria-label="Seções">
+      <a href="#inicio">Início</a><a href="#sobre">Sobre</a><a href="#setores">Setores</a><a href="#trabalhos">Trabalhos</a><a href="#comunidade">Comunidade</a><a href="#bio">Bio</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="view" id="v-inicio">
+  <div class="wall">
+    <svg id="wall" viewBox="0 0 1200 530" role="img" aria-label="Parede rosa clarinha com o logo do Rosa & Razão no centro e molduras com capas de posts do Instagram ao redor"></svg>
+  </div>
+  <p class="note" id="wall-note">Textos, capas e links são exemplos para trocar pelo conteúdo real do Rosa &amp; Razão.</p>
+  <div class="wrap" id="ed-wrap" hidden><details id="ed"><summary class="btn ghost">Editar posts das molduras</summary>
+    <form id="ed-form"><p class="meta" style="margin:8px 0 0">Só você vê este painel. Escreva os posts mais recentes do Instagram, do mais novo para o mais antigo. O link é opcional. Os títulos vazios voltam a mostrar o exemplo.</p><div id="ed-rows" class="edrows"></div><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="btn" id="ed-save" type="submit">Salvar molduras</button><span id="ed-st" role="status" class="meta"></span></div></form>
+  </details></div>
+
+  <div class="band intro" style="padding-top:clamp(20px,3vw,36px)"><div class="wrap">
+    <div class="orn"><i></i></div>
+    <h1>Sensibilidade e ciência no mesmo lugar</h1>
+    <p>O Rosa &amp; Razão é uma comunidade feita por garotas que amam aprender. Escrevemos artigos, criamos posts, gravamos podcasts e fazemos edits sobre ciência, mulheres na STEM e tudo o que liga a ficção ao mundo real.</p>
+    <div class="acts"><a class="btn" href="#sobre">Conheça o projeto</a><a class="btn ghost" href="#comunidade">Participe do mural</a></div>
+    <div class="mis"><b>Nossa missão</b><p>Mostrar que curiosidade e delicadeza andam juntas com rigor científico, e abrir espaço para que mais meninas se vejam na ciência, na escrita e na arte.</p></div>
+  </div></div>
+
+  <div class="band" style="padding-top:0"><div class="wrap">
+    <div class="two">
+      <div><div class="sh"><h2>Do Substack</h2><a href="#trabalhos" data-f="Substack">Ver todos</a></div><div class="news" id="news"></div></div>
+      <div><div class="sh"><h2>Temas</h2></div><aside class="side" id="temas"></aside></div>
+    </div>
+  </div></div>
+
+  <div class="band" style="background:var(--butter)"><div class="wrap">
+    <div class="two">
+      <div><div class="sh"><h2>Nas redes</h2></div><div class="socials" id="socials"></div></div>
+      <div><div class="sh"><h2>Instagram</h2></div><div class="aside" id="lastig"></div></div>
+    </div>
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <div class="two">
+      <div><div class="sh"><h2>Podcasts</h2><a href="#trabalhos" data-f="Podcast">Todos os episódios</a></div><div class="mirrors" id="pods"></div></div>
+      <div><div class="sh"><h2>Spotify</h2></div>
+        <div class="aside" id="spot"><p>Todos os episódios em um lugar só. Siga o perfil para ouvir quando sair um novo.</p><a class="btn" id="spot-btn" href="https://open.spotify.com/">Ouvir no Spotify</a></div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<section class="view" id="v-sobre">
+  <div class="ph dam"><div class="wrap"><div class="cart"><h1>Sobre nós</h1><p>A história do projeto, quem está por trás dele e no que acreditamos.</p></div></div></div>
+  <div class="band"><div class="wrap">
+    <div class="cols">
+      <div class="prose"><h2>Nossa história</h2><p>O Rosa &amp; Razão nasceu de uma conversa entre amigas que queriam falar de ciência do jeito que gostavam: com cor, com cuidado e sem medo de parecer “demais”. O que começou como alguns posts virou uma comunidade com artigos no Substack, podcasts, edits e um grupo de voluntárias organizado em setores.</p></div>
+      <div class="prose"><h2>Quem está por trás</h2><p>Somos estudantes e curiosas de várias áreas, divididas em setores com líderes e vice-líderes. Cada setor cuida de uma parte do projeto, da pesquisa à arte final.</p><p><a class="btn ghost" href="#setores">Conheça os setores</a></p></div>
+    </div>
+  </div></div>
+  <div class="band" style="background:var(--butter)"><div class="wrap">
+    <div class="sh"><h2>Nossos valores</h2></div>
+    <div class="cols" id="valores"></div>
+  </div></div>
+</section>
+
+<section class="view" id="v-setores">
+  <div class="ph dam"><div class="wrap"><div class="cart"><h1>Setores</h1><p>Cada setor cuida de uma parte do Rosa &amp; Razão. Clique em um deles para ver o que faz, quem lidera e alguns trabalhos.</p></div></div></div>
+  <div class="band"><div class="wrap"><div class="cols" id="setores"></div></div></div>
+</section>
+
+<section class="view" id="v-setor">
+  <div class="ph dam"><div class="wrap"><div class="cart"><a class="back" href="#setores">← Todos os setores</a><h1 id="s-nome"></h1><p id="s-desc"></p></div></div></div>
+  <div class="band"><div class="wrap">
+    <div class="two">
+      <div><div class="sh"><h2>O que fazemos</h2></div><ul class="do" id="s-faz"></ul></div>
+      <div><div class="sh"><h2>Liderança</h2></div><div class="lead" id="s-lead"></div><p id="s-vol" style="font-size:14px;color:var(--soft)"></p></div>
+    </div>
+  </div></div>
+  <div class="band" style="background:var(--butter)"><div class="wrap">
+    <div class="sh"><h2>Trabalhos do setor</h2><a href="#trabalhos">Ver portfólio completo</a></div>
+    <div class="grid" id="s-trab"></div>
+  </div></div>
+</section>
+
+<section class="view" id="v-trabalhos">
+  <div class="ph dam"><div class="wrap"><div class="cart"><h1>Trabalhos e artigos</h1><p>Tudo o que a comunidade já produziu: posts do feed, matérias do Substack, edits, resumos e podcasts.</p></div></div></div>
+  <div class="band"><div class="wrap">
+    <p class="lbl">Tipo</p><div class="chips" id="f-tipo"></div>
+    <p class="lbl">Tema</p><div class="chips" id="f-tema"></div>
+    <div class="grid" id="trab" style="margin-top:28px"></div>
+  </div></div>
+</section>
+
+<section class="view" id="v-comunidade">
+  <div class="ph dam"><div class="wrap"><div class="cart"><h1>Comunidade</h1><p>Deixe sua opinião, uma ideia ou um comentário sobre o projeto, ou peça ajuda com algum tema. Tudo aparece no mural.</p></div></div></div>
+  <div class="band"><div class="wrap mural">
+    <div class="card">
+      <form id="c-form">
+        <label for="c-nome">Seu nome ou apelido<input id="c-nome" maxlength="40" required autocomplete="nickname"></label>
+        <label for="c-tipo">Tipo de mensagem<select id="c-tipo"><option>Opinião</option><option>Ideia</option><option>Comentário</option><option>Pedido de ajuda</option></select></label>
+        <label for="c-msg">Mensagem<textarea id="c-msg" maxlength="800" required></textarea></label>
+        <button class="btn" id="c-send" type="submit">Publicar no mural</button>
+        <p id="c-status" role="status"></p>
+      </form>
+    </div>
+    <div>
+      <div class="chips" id="f-mural"></div>
+      <div class="posts" id="posts"><div class="empty">Carregando o mural…</div></div>
+    </div>
+  </div></div>
+</section>
+
+<section class="view" id="v-bio">
+  <div class="band dam" style="min-height:80vh"><div class="wrap">
+    <div class="bio">
+      <h1>Rosa &amp; Razão</h1>
+      <p>Ciência, mulheres na STEM e ficção encontrando a realidade.</p>
+      <div id="bio-links" style="display:grid;gap:10px"></div>
+      <h2>Pelo site</h2>
+      <div style="display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))">
+        <a class="btn ghost" href="#inicio">Início</a><a class="btn ghost" href="#sobre">Sobre</a><a class="btn ghost" href="#setores">Setores</a><a class="btn ghost" href="#trabalhos">Trabalhos</a><a class="btn ghost" href="#comunidade" style="grid-column:1/-1">Mural da comunidade</a>
+      </div>
+    </div>
+  </div></div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#inicio">Rosa &amp; Razão</a>
+    <nav aria-label="Rodapé"><a href="#sobre">Sobre</a><a href="#setores">Setores</a><a href="#trabalhos">Trabalhos</a><a href="#comunidade">Comunidade</a><a href="#bio">Bio</a></nav>
+    <small>Feito com carinho pela comunidade Rosa &amp; Razão.</small>
+  </div>
+</footer>
+
+<script>
+{
+const LINKS={instagram:'https://www.instagram.com/rosaerazao/',twitter:'https://x.com/',tiktok:'https://www.tiktok.com/',youtube:'https://www.youtube.com/',spotify:'https://open.spotify.com/playlist/40BawLTODHUrecBdPf8GwE',substack:'https://rosaerazao.substack.com/'};
+const P=['#FFDCEC','#FFF8CB','#FFFFFF','#FFBED6','#FFFBE2','#FFF5B2'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+
+const IC={
+ rosa:'<path d="M20 9c5 0 9 3 9 8s-4 9-9 9-9-4-9-8 3-6 7-6 5 2 5 4-2 3-3 3"/><path d="M20 26v10M20 31c-3-3-7-3-9-1 3 2 6 2 9 1z"/>',
+ atomo:'<ellipse cx="20" cy="20" rx="15" ry="5.5"/><ellipse cx="20" cy="20" rx="15" ry="5.5" transform="rotate(60 20 20)"/><ellipse cx="20" cy="20" rx="15" ry="5.5" transform="rotate(120 20 20)"/><circle cx="20" cy="20" r="1.8" fill="currentColor"/>',
+ livro:'<path d="M5 11c5-2 10-2 15 1 5-3 10-3 15-1v19c-5-2-10-2-15 1-5-3-10-3-15-1z"/><path d="M20 12v19"/>',
+ estrela:'<path d="M20 6l4 9 9.5 1-7 6.5 2 9.5L20 27l-8.5 5 2-9.5-7-6.5L16 15z"/>',
+ frasco:'<path d="M16 6h8M17.5 6v10L9 31c-1 2 0 3.5 2 3.5h18c2 0 3-1.5 2-3.5l-8.5-15V6"/><path d="M12.5 25h15"/>',
+ mic:'<rect x="15" y="5" width="10" height="18" rx="5"/><path d="M10 19c0 6 4.5 9 10 9s10-3 10-9M20 28v6M14 35h12"/>'
+};
+const ic=k=>`<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
+const TEMAS=['Mulheres na STEM','Artigos mais científicos','Relacionando ficção com a realidade','Resumos de estudo'];
+const TI=['estrela','atomo','livro','frasco'];
+const cv=(t,i,k,cls='')=>`<div class="cv ${cls}" style="--a:${P[i%6]}"><small>Rosa &amp; Razão</small>${ic(k)}<span>${t}</span></div>`;
+
+const SETORES=[
+ {id:'redacao',n:'Redação',k:'livro',d:'Escreve e edita os artigos publicados no Substack.',faz:['Pauta mensal de artigos','Escrita e revisão de texto','Publicação no Substack']},
+ {id:'pesquisa',n:'Pesquisa e revisão',k:'frasco',d:'Confere fontes e conceitos científicos antes de tudo ir ao ar.',faz:['Checagem de fontes','Revisão científica dos textos','Resumos de estudo']},
+ {id:'arte',n:'Arte e design',k:'rosa',d:'Cria as capas dos posts, artes do feed e a identidade visual.',faz:['Capas de posts e carrosséis','Artes para o Substack','Cuidado com a paleta e as fontes']},
+ {id:'redes',n:'Redes sociais',k:'estrela',d:'Cuida do Instagram, Twitter e TikTok e conversa com a comunidade.',faz:['Calendário de posts','Legendas e respostas','Métricas das redes']},
+ {id:'video',n:'Edição e vídeo',k:'atomo',d:'Faz os edits e os vídeos do TikTok e do YouTube.',faz:['Edits e reels','Vídeos para o YouTube','Legendagem']},
+ {id:'podcast',n:'Podcast',k:'mic',d:'Roteiriza, grava e edita os episódios do podcast.',faz:['Roteiros dos episódios','Gravação e edição de áudio','Publicação no Spotify']}
+];
+const W=[
+ {t:'A ciência por trás de Frankenstein',tipo:'Substack',tema:2,s:'redacao',d:'12 dez',r:'O que Mary Shelley sabia sobre eletricidade e o que a medicina sabe hoje.'},
+ {t:'Ada Lovelace e a poesia dos números',tipo:'Substack',tema:0,s:'redacao',d:'2 dez'},
+ {t:'Como funciona uma vacina de mRNA',tipo:'Substack',tema:1,s:'pesquisa',d:'24 nov'},
+ {t:'Viagem no tempo: o que a física permite',tipo:'Substack',tema:2,s:'redacao',d:'15 nov'},
+ {t:'Mulheres que mapearam o DNA',tipo:'Substack',tema:0,s:'pesquisa',d:'5 nov'},
+ {t:'Marie Curie além do mito',tipo:'Post',tema:0,s:'arte'},
+ {t:'Por que o pôr do sol é rosa?',tipo:'Post',tema:1,s:'arte'},
+ {t:'A química do perfume',tipo:'Post',tema:1,s:'redes'},
+ {t:'Resumo: sistema imune',tipo:'Resumo',tema:3,s:'pesquisa'},
+ {t:'Edit: cientistas que inspiram',tipo:'Edit',tema:0,s:'video'},
+ {t:'Edit: ficção ou realidade?',tipo:'Edit',tema:2,s:'video'},
+ {t:'Ep. 3: astronomia e mitologia',tipo:'Podcast',tema:2,s:'podcast',d:'10 dez'},
+ {t:'Ep. 2: ser menina na STEM',tipo:'Podcast',tema:0,s:'podcast',d:'26 nov'},
+ {t:'Ep. 1: por que Rosa & Razão',tipo:'Podcast',tema:1,s:'podcast',d:'12 nov'}
+];
+const IG=[['Marie Curie|além do mito','estrela'],['Por que o pôr|do sol é rosa?','atomo'],['Mulheres|na STEM','estrela'],['A ciência de|Frankenstein','livro'],['A química|do perfume','frasco'],['Ada Lovelace|e a poesia','livro'],['Ficção ou|realidade?','rosa']];
+
+const DAM=c=>`<g fill="${c}"><path d="M60 16C73 36 82 50 82 70C82 90 71 100 60 112C49 100 38 90 38 70C38 50 47 36 60 16Z"/><path d="M60 112C66 126 78 132 92 132C80 138 68 136 60 128C52 136 40 138 28 132C42 132 54 126 60 112Z"/><circle cx="60" cy="8" r="4"/><path d="M0 64C10 56 22 62 18 72C15 80 6 78 8 72M120 64C110 56 98 62 102 72C105 80 114 78 112 72" stroke="${c}" stroke-width="3" fill="none"/><path d="M0 -12L9 0L0 12L-9 0ZM120 -12L129 0L120 12L111 0ZM0 148L9 160L0 172L-9 160ZM120 148L129 160L120 172L111 160Z"/></g>`;
+document.documentElement.style.setProperty('--damask',`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='120' height='160'>${DAM('rgba(255,255,255,0.6)')}</svg>`)}")`);
+
+const hrefOf=i=>/^https:\/\//.test(IG[i][2]||'')?esc(IG[i][2]):LINKS.instagram;
+const wrapT=(t,max)=>{const L=[];let c='';for(const w of String(t).split(/\s+/)){if(c&&(c+' '+w).length>max){L.push(c);c=w}else c=c?c+' '+w:w}if(c)L.push(c);if(L.length>3){L.length=3;L[2]=L[2].replace(/.{0,2}$/,'…')}return L.join('|')};
+const tl=(x,y,t,fs)=>{const L=t.split('|').map(esc);return `<text x="${x}" y="${y}" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-weight="600" font-size="${fs}" fill="#3a1426">${L.map((l,i)=>`<tspan x="${x}" dy="${i?fs*1.1:0}">${l}</tspan>`).join('')}</text>`};
+const motif=(cx,cy,s,k)=>`<g transform="translate(${cx-20*s} ${cy-20*s}) scale(${s})" fill="none" stroke="#E34A74" stroke-width="${1.8/s}" stroke-linecap="round" stroke-linejoin="round" color="#E34A74">${IC[k]}</g>`;
+const beads=pts=>pts.map(([x,y])=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.6" fill="#fff" stroke="#d6d0d3" stroke-width=".8"/>`).join('');
+const rectBeads=(x,y,w,h,g=11)=>{const p=[];for(let a=x;a<=x+w;a+=g){p.push([a,y],[a,y+h])}for(let b=y+g;b<y+h;b+=g){p.push([x,b],[x+w,b])}return beads(p)};
+const coverR=(x,y,w,h,i)=>{const [t,k]=IG[i];const fs=Math.min(w,h)/6.5;return `<g class="cov"><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${P[i%6]}"/><rect x="${x+6}" y="${y+6}" width="${w-12}" height="${h-12}" fill="none" stroke="#E34A74" stroke-opacity=".3"/><text x="${x+w/2}" y="${y+h*.2}" text-anchor="middle" font-family="Pinyon Script,cursive" font-size="${fs*.9}" fill="#E34A74">Rosa &amp; Razão</text>${motif(x+w/2,y+h*.44,Math.min(w,h)/140,k)}${tl(x+w/2,y+h*.72,t,fs)}</g>`};
+const rf=(x,y,w,h,i)=>`<a href="${hrefOf(i)}" aria-label="${esc(IG[i][0].replaceAll('|',' '))}"><rect x="${x-12}" y="${y-10}" width="${w+36}" height="${h+36}" fill="rgba(120,60,70,.12)"/><rect x="${x-18}" y="${y-18}" width="${w+36}" height="${h+36}" fill="url(#mA)" stroke="#d2c5ae"/><rect x="${x-11}" y="${y-11}" width="${w+22}" height="${h+22}" fill="url(#mB)" stroke="#fff" stroke-width="1.5"/><rect x="${x-5}" y="${y-5}" width="${w+10}" height="${h+10}" fill="#fff" stroke="#ddd2bf"/>${coverR(x,y,w,h,i)}<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#d2c5ae" stroke-width=".8"/></a>`;
+const ellBeads=(cx,cy,rx,ry,n)=>{const p=[];for(let k=0;k<n;k++){const a=k/n*Math.PI*2;p.push([cx+Math.cos(a)*rx,cy+Math.sin(a)*ry])}return beads(p)};
+const of=(cx,cy,rx,ry,i)=>{const [t,k]=IG[i];const fs=rx/3.4;return `<a href="${hrefOf(i)}" aria-label="${esc(t.replaceAll('|',' '))}"><ellipse cx="${cx+6}" cy="${cy+8}" rx="${rx+20}" ry="${ry+20}" fill="rgba(120,60,70,.12)"/><ellipse cx="${cx}" cy="${cy}" rx="${rx+20}" ry="${ry+20}" fill="url(#mA)" stroke="#d2c5ae"/><ellipse cx="${cx}" cy="${cy}" rx="${rx+12}" ry="${ry+12}" fill="url(#mB)" stroke="#fff" stroke-width="1.5"/><ellipse cx="${cx}" cy="${cy}" rx="${rx+5}" ry="${ry+5}" fill="#fff" stroke="#ddd2bf"/><g class="cov"><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${P[i%6]}" stroke="#d2c5ae" stroke-width=".8"/>${motif(cx,cy-ry*.3,rx/80,k)}${tl(cx,cy+ry*.24,t,fs)}</g></a>`};
+const grads='<linearGradient id="mA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#FFFBE2"/><stop offset="1" stop-color="#e6d9bf"/></linearGradient><linearGradient id="mB" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#FFFBE2"/><stop offset="1" stop-color="#e9dec7"/></linearGradient>';
+const pearls=(x1,x2,y,sag)=>`<path d="M${x1} ${y}Q${(x1+x2)/2} ${y+sag} ${x2} ${y}" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 9"/>`;
+let panels='';for(let x=20;x<1200;x+=148)panels+=`<rect x="${x}" y="486" width="120" height="30" fill="none" stroke="var(--panel)" stroke-width="2"/><rect x="${x+8}" y="492" width="104" height="18" fill="none" stroke="var(--panel)"/>`;
+const drawWall=()=>{$('wall').innerHTML=`<defs>
+<pattern id="dam" width="120" height="160" patternUnits="userSpaceOnUse"><rect width="120" height="160" fill="var(--wall)"/>${DAM('var(--damk)')}</pattern>
+${grads}
+</defs>
+<rect width="1200" height="600" fill="url(#dam)"/>
+${pearls(0,330,26,60)}${pearls(870,1200,26,60)}
+<rect y="470" width="1200" height="130" fill="var(--wain)"/><rect y="462" width="1200" height="12" fill="var(--wain)" stroke="var(--panel)"/>${panels}<rect y="522" width="1200" height="8" fill="var(--panel)"/>
+${of(128,186,54,72,0)}${rf(262,74,138,100,1)}${rf(256,250,126,156,2)}
+${rf(800,74,138,100,3)}${rf(818,250,126,156,4)}${of(1072,186,54,72,5)}
+<g><ellipse cx="607" cy="188" rx="170" ry="124" fill="rgba(120,60,70,.12)"/><ellipse cx="600" cy="178" rx="168" ry="122" fill="url(#mA)" stroke="#d2c5ae"/><ellipse cx="600" cy="178" rx="156" ry="111" fill="url(#mB)" stroke="#fff" stroke-width="2"/><ellipse cx="600" cy="178" rx="147" ry="103" fill="none" stroke="#d8ccb6"/><ellipse cx="600" cy="178" rx="140" ry="96" fill="#FFFBE2" stroke="#fff" stroke-width="3"/><ellipse cx="600" cy="178" rx="128" ry="85" fill="none" stroke="#FFBED6" stroke-width="1.2"/>
+<text x="598" y="170" text-anchor="middle" font-family="Pinyon Script,cursive" font-size="60" fill="#E34A74">Rosa &amp;</text><text x="606" y="230" text-anchor="middle" font-family="Pinyon Script,cursive" font-size="60" fill="#E34A74">Razão</text>
+<g fill="#FFBED6" stroke="#E34A74" stroke-width="1.2"><path d="M600 56C582 40 558 42 562 58C566 72 586 68 600 60Z"/><path d="M600 56C618 40 642 42 638 58C634 72 614 68 600 60Z"/><path d="M596 62L586 88L595 84L598 94ZM604 62L614 88L605 84L602 94Z"/><circle cx="600" cy="58" r="6"/></g></g>
+${rf(486,330,228,110,6)}
+`};drawWall();
+const fit=()=>$('wall').setAttribute('viewBox',innerWidth<720?'210 0 780 530':'0 0 1200 530');
+fit();addEventListener('resize',fit);
+
+const S=W.filter(w=>w.tipo==='Substack');
+const okUrl=u=>/^https:\/\//.test(u||'')?esc(u):LINKS.substack;
+const drawNews=(list,real)=>{const f=list[0],th=x=>real?'livro':TI[x.tema],mt=x=>real?esc(x.d||''):`${x.d} · ${TEMAS[x.tema]}`;
+$('news').innerHTML=`<a class="feat item" href="${real?okUrl(f.link):LINKS.substack}"><div class="fm">${cv(real?'Novo no Substack':'Frankenstein',0,th(f),'wide')}</div><h3>${esc(f.t)}</h3><span class="meta">${mt(f)}</span>${f.r?`<p>${esc(f.r)}</p>`:''}</a>
+<div class="mini">${list.slice(1,5).map((x,n)=>`<a href="${real?okUrl(x.link):LINKS.substack}"><div class="fm">${cv('',n+1,th(x))}</div><span><b>${esc(x.t)}</b><span class="meta">${mt(x)}</span></span></a>`).join('')}</div>`};
+drawNews(S,false);
+const nT=i=>{const n=W.filter(w=>w.tema===i).length;return n+(n===1?' trabalho':' trabalhos')};
+$('temas').innerHTML=TEMAS.map((t,i)=>`<a class="tema" href="#trabalhos" data-tema="${i}"><b>${t}</b><small>${nT(i)}</small></a>`).join('');
+const SOC=[['Instagram','instagram',0],['Twitter','twitter',1],['TikTok','tiktok',3],['YouTube','youtube',5]];
+$('socials').innerHTML=SOC.map(([n,k,i])=>`<a class="prof" href="${LINKS[k]}"><div class="fm">${cv(n,i,'rosa')}</div><em>Seguir no ${n}</em></a>`).join('');
+$('lastig').innerHTML=`<a href="${LINKS.instagram}" class="fm" style="text-decoration:none">${cv('Ficção ou realidade?',4,'rosa','sq')}</a><p>Separamos cinco cenas de filmes e contamos o que a ciência diz sobre cada uma.</p><a class="btn ghost" href="${LINKS.instagram}">Ver no Instagram</a>`;
+$('spot').insertAdjacentHTML('afterbegin',`<div class="fm">${cv('Rosa &amp; Razão',0,'mic','wide')}</div>`);
+$('spot-btn').href=LINKS.spotify;
+$('pods').innerHTML=W.filter(w=>w.tipo==='Podcast').map((p,i)=>{const [ep,t]=p.t.split(': ');return `<a class="mirror" href="${LINKS.spotify}"><div class="fm"><div class="cv" style="--a:${P[[0,1,3][i]]}"><span></span>${ic('mic')}<span>${ep}</span></div></div><b>${t}</b><small>${p.d}</small></a>`}).join('');
+
+$('valores').innerHTML=[['Curiosidade','Toda pergunta merece ser levada a sério, das mais simples às mais estranhas.'],['Rigor','Checamos fontes e explicamos de onde vem cada informação.'],['Acolhimento','Aqui ninguém precisa saber tudo para participar.'],['Imaginação','A ficção é uma porta de entrada para a ciência, não o contrário dela.']].map(([h,p])=>`<div class="card"><h3>${h}</h3><p>${p}</p></div>`).join('');
+
+$('setores').innerHTML=SETORES.map((s,i)=>`<a class="setor" href="#setor-${s.id}"><div class="fm">${cv('',i,s.k)}</div><div><h3>${s.n}</h3><p>${s.d}</p><span class="go">Ver setor →</span></div></a>`).join('');
+const link=w=>w.tipo==='Podcast'?LINKS.spotify:w.tipo==='Substack'?LINKS.substack:w.tipo==='Edit'?LINKS.tiktok:LINKS.instagram;
+const item=(w,i)=>`<a class="item" href="${link(w)}"><div class="fm">${cv(w.t.replace(/^(Ep\. \d|Edit|Resumo): /,''),i,w.tipo==='Podcast'?'mic':TI[w.tema])}</div><b>${w.t}</b><small>${w.tipo} · ${TEMAS[w.tema]}</small></a>`;
+const showSetor=id=>{const s=SETORES.find(x=>x.id===id)||SETORES[0];$('s-nome').textContent=s.n;$('s-desc').textContent=s.d;$('s-faz').innerHTML=s.faz.map(f=>`<li>${f}</li>`).join('');
+ $('s-lead').innerHTML=['Líder','Vice-líder'].map(r=>`<div class="pessoa"><div class="av"></div><div><b>${r}</b><i>nome a definir</i></div></div>`).join('');
+ $('s-vol').textContent='Voluntárias do setor: nomes a definir. Citamos todas aqui, sem expor quem prefere ficar mais reservada.';
+ const t=W.filter(w=>w.s===s.id);$('s-trab').innerHTML=t.length?t.map(item).join(''):'<div class="empty">Os trabalhos deste setor entram aqui.</div>'};
+
+const F={tipo:'Todos',tema:-1};
+const TIPOS=['Todos','Substack','Post','Edit','Resumo','Podcast'];
+const drawTrab=()=>{
+ $('f-tipo').innerHTML=TIPOS.map(t=>`<button class="chip" data-t="${t}" aria-pressed="${F.tipo===t}">${t}</button>`).join('');
+ $('f-tema').innerHTML=[['Todos',-1],...TEMAS.map((t,i)=>[t,i])].map(([t,i])=>`<button class="chip" data-m="${i}" aria-pressed="${F.tema===i}">${t}</button>`).join('');
+ const l=W.filter(w=>(F.tipo==='Todos'||w.tipo===F.tipo)&&(F.tema<0||w.tema===F.tema));
+ $('trab').innerHTML=l.length?l.map(item).join(''):'<div class="empty" style="grid-column:1/-1">Nada por aqui com esses filtros ainda.</div>'};
+$('f-tipo').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){F.tipo=b.dataset.t;drawTrab()}});
+$('f-tema').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b){F.tema=+b.dataset.m;drawTrab()}});
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-f],a[data-tema]');if(!a)return;F.tipo=a.dataset.f||'Todos';F.tema=a.dataset.tema?+a.dataset.tema:-1;drawTrab()});
+drawTrab();
+
+$('bio-links').innerHTML=[['Substack','substack'],['Instagram','instagram'],['TikTok','tiktok'],['Twitter','twitter'],['YouTube','youtube'],['Podcast no Spotify','spotify']].map(([n,k])=>`<a class="btn" href="${LINKS[k]}">${n}</a>`).join('');
+
+const VIEWS=['inicio','sobre','setores','trabalhos','comunidade','bio'];
+const route=()=>{let h=location.hash.slice(1)||'inicio',v=h;
+ if(h.startsWith('setor-')){v='setor';showSetor(h.slice(6))}else if(!VIEWS.includes(h))v='inicio';
+ document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+ const cur=v==='setor'?'setores':v;
+ document.querySelectorAll('#nav a').forEach(a=>a.getAttribute('href')==='#'+cur?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ scrollTo(0,0)};
+addEventListener('hashchange',route);route();
+
+const SAMPLE=IG.map(x=>x.slice());
+const order=[6,0,3,1,4,2,5];/* mais novo no centro, depois em volta */
+const applyWall=items=>{let any=false;order.forEach((slot,n)=>{const it=items?.[n];if(it&&String(it.t||'').trim()){IG[slot]=[wrapT(String(it.t).trim().slice(0,80),slot===6?24:14),SAMPLE[slot][1],String(it.l||'')];any=true}else IG[slot]=SAMPLE[slot].slice()});drawWall();$('wall-note').hidden=any};
+$('ed-rows').innerHTML=order.map((_,n)=>`<div class="edrow"><b>${n+1}</b><input id="e-t${n}" maxlength="80" placeholder="${n?'Post anterior':'Post mais recente'}" aria-label="Título do post ${n+1}"><input id="e-l${n}" type="url" placeholder="Link (https://…)" aria-label="Link do post ${n+1}"></div>`).join('');
+let wallDb=null;
+const fmtD=d=>{const x=new Date(d);return isNaN(x)?'':x.toLocaleDateString('pt-BR',{day:'numeric',month:'short'})};
+const WEB=!window.claude?.use&&/^https?:$/.test(location.protocol);
+const toNews=it=>it.map(x=>({t:String(x.t),d:fmtD(x.date),r:x.r?String(x.r):'',link:String(x.link||'')}));
+if(WEB){
+ fetch('/api/substack').then(r=>r.ok?r.json():null).then(j=>{const it=(j?.items||[]).filter(x=>x&&x.t);if(it.length)drawNews(toNews(it),true)}).catch(()=>{});
+ fetch('/molduras.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j?.items)applyWall(j.items)}).catch(()=>{});
+}
+if(window.claude?.use){
+ window.claude.use('db').then(d=>{if(!d)return;wallDb=d;d.doc('substack/feed').onSnapshot(sn=>{const it=sn.exists?(sn.data().items||[]).filter(x=>x&&x.t):[];if(it.length)drawNews(it.map(x=>({t:String(x.t),d:fmtD(x.date),r:x.r?String(x.r):'',link:String(x.link||'')})),true);else drawNews(S,false)},()=>{});d.doc('parede/posts').onSnapshot(sn=>{const it=sn.exists?(sn.data().items||[]):[];applyWall(it);if(!$('ed').open)order.forEach((_,n)=>{$('e-t'+n).value=it[n]?.t||'';$('e-l'+n).value=it[n]?.l||''})},()=>{})}).catch(()=>{});
+ window.claude.use('user').then(async u=>{if(u&&await u.canEdit().catch(()=>false))$('ed-wrap').hidden=false}).catch(()=>{});
+}
+$('ed-form').addEventListener('submit',async e=>{e.preventDefault();if(!wallDb){$('ed-st').textContent='Não foi possível salvar agora.';return}
+ const items=order.map((_,n)=>({t:$('e-t'+n).value.trim(),l:$('e-l'+n).value.trim()}));
+ if(items.some(x=>x.l&&!/^https:\/\//.test(x.l))){$('ed-st').textContent='Os links precisam começar com https://';return}
+ $('ed-save').disabled=true;$('ed-st').textContent='Salvando…';
+ try{await wallDb.doc('parede/posts').set({items,at:Date.now()});$('ed-st').textContent='Molduras atualizadas.'}catch(err){$('ed-st').textContent='Não deu para salvar. Só quem edita o site pode mudar as molduras.'}
+ $('ed-save').disabled=false});
+const M={posts:[],f:'Todas'},MT=['Todas','Opinião','Ideia','Comentário','Pedido de ajuda'];
+const drawMural=()=>{
+ $('f-mural').innerHTML=MT.map(t=>`<button class="chip" data-x="${t}" aria-pressed="${M.f===t}">${t}</button>`).join('');
+ const l=M.posts.filter(p=>M.f==='Todas'||p.tipo===M.f);
+ $('posts').innerHTML=l.length?l.map(p=>`<article class="post"><div><b>${esc(p.nome)}</b><span class="tag">${esc(p.tipo)}</span><time>${new Date(+p.at||0).toLocaleDateString('pt-BR',{day:'numeric',month:'short'})}</time></div><p>${esc(p.msg)}</p></article>`).join(''):`<div class="empty">${M.posts.length?'Nenhuma mensagem desse tipo ainda.':'O mural está esperando a primeira mensagem. Que tal ser você?'}</div>`};
+$('f-mural').addEventListener('click',e=>{const b=e.target.closest('[data-x]');if(b){M.f=b.dataset.x;drawMural()}});
+drawMural();$('posts').innerHTML='<div class="empty">Carregando o mural…</div>';
+let db=null;const st=$('c-status');
+const off=m=>{$('posts').innerHTML=`<div class="empty">${m}</div>`;$('c-send').disabled=true};
+if(window.claude?.use){
+ const tm=setTimeout(()=>{if(!db)off('O mural não carregou agora. Tente abrir a página de novo em instantes.')},12000);
+ window.claude.use('db').then(d=>{
+  if(!d){clearTimeout(tm);off('Entre na sua conta para ler e publicar no mural.');return}
+  db=d;
+  d.collection('posts').orderBy('at','desc').limit(150).onSnapshot(s=>{clearTimeout(tm);M.posts=s.docs.map(x=>x.data());drawMural()},()=>{clearTimeout(tm);off('Não foi possível abrir o mural agora.')});
+ }).catch(()=>{clearTimeout(tm);off('Não foi possível abrir o mural agora.')});
+}else if(WEB){
+ const load=()=>fetch('/api/mural').then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>{M.posts=j.posts||[];drawMural()});
+ load().catch(()=>off('O mural da comunidade abre em breve.'));
+ setInterval(()=>{if($('v-comunidade').classList.contains('on'))load().catch(()=>{})},30000);
+}else off('O mural funciona quando o site está publicado.');
+$('c-form').addEventListener('submit',async e=>{e.preventDefault();if(!db&&!WEB)return;
+ const nome=$('c-nome').value.trim(),msg=$('c-msg').value.trim(),tipo=$('c-tipo').value;if(!nome||!msg)return;
+ $('c-send').disabled=true;st.textContent='Publicando…';
+ try{if(WEB){const r=await fetch('/api/mural',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nome,msg,tipo})});if(r.status===429){st.textContent='Espere alguns segundos antes de publicar de novo.';$('c-send').disabled=false;return}if(!r.ok)throw 0;const j=await r.json();M.posts=j.posts||M.posts;drawMural()}else{const id=Date.now().toString(36)+Math.random().toString(36).slice(2,7);await db.doc('posts/'+id).set({nome,msg,tipo,at:Date.now()})}$('c-msg').value='';st.textContent='Publicado no mural.'}
+ catch(err){st.textContent=WEB?'Não deu para publicar agora. Tente de novo em instantes.':'Não deu para publicar. Só membros com permissão de contribuir podem escrever no mural.'}
+ $('c-send').disabled=false});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#c-nome,#c-tipo,#c-msg').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
