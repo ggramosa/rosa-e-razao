@@ -41,7 +41,6 @@ nav a[aria-current=page]::before{background:var(--rose)}
 #wall{width:100%;height:auto;max-width:1440px;margin:0 auto}
 #wall a{cursor:pointer}
 #wall a:hover .cov{opacity:.85}
-#ed{margin:0 0 8px}#ed summary{list-style:none;margin:0 auto;width:max-content}#ed summary::-webkit-details-marker{display:none}#ed form{background:var(--paper);border:1px solid var(--line);padding:18px;margin-top:12px}.edrows{display:grid;gap:10px;margin:14px 0}.edrow{display:grid;grid-template-columns:28px minmax(0,1.3fr) minmax(0,1fr);gap:8px;align-items:center}.edrow b{color:var(--rose);font:600 18px "Cormorant Garamond",serif}@media(max-width:600px){.edrow{grid-template-columns:24px minmax(0,1fr)}.edrow input:last-child{grid-column:2}}
 .note{font-size:13px;color:var(--soft);text-align:center;margin:0;padding:12px 16px}
 
 /* section heads, like the reference */
@@ -205,9 +204,6 @@ footer small{flex-basis:100%;font-size:13px;color:var(--soft)}
     <svg id="wall" viewBox="0 0 1200 530" role="img" aria-label="Parede rosa clarinha com o logo do Rosa & Razão no centro e molduras com capas de posts do Instagram ao redor"></svg>
   </div>
   <p class="note" id="wall-note">Textos, capas e links são exemplos para trocar pelo conteúdo real do Rosa &amp; Razão.</p>
-  <div class="wrap" id="ed-wrap" hidden><details id="ed"><summary class="btn ghost">Editar posts das molduras</summary>
-    <form id="ed-form"><p class="meta" style="margin:8px 0 0">Só você vê este painel. Escreva os posts mais recentes do Instagram, do mais novo para o mais antigo. O link é opcional. Os títulos vazios voltam a mostrar o exemplo.</p><div id="ed-rows" class="edrows"></div><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="btn" id="ed-save" type="submit">Salvar molduras</button><span id="ed-st" role="status" class="meta"></span></div></form>
-  </details></div>
 
   <div class="band intro" style="padding-top:clamp(20px,3vw,36px)"><div class="wrap">
     <div class="orn"><i></i></div>
@@ -455,7 +451,6 @@ addEventListener('hashchange',route);route();
 const SAMPLE=IG.map(x=>x.slice());
 const order=[6,0,3,1,4,2,5];/* mais novo no centro, depois em volta */
 const applyWall=items=>{let any=false;order.forEach((slot,n)=>{const it=items?.[n];if(it&&String(it.t||'').trim()){IG[slot]=[wrapT(String(it.t).trim().slice(0,80),slot===6?24:14),SAMPLE[slot][1],String(it.l||'')];any=true}else IG[slot]=SAMPLE[slot].slice()});drawWall();$('wall-note').hidden=any};
-$('ed-rows').innerHTML=order.map((_,n)=>`<div class="edrow"><b>${n+1}</b><input id="e-t${n}" maxlength="80" placeholder="${n?'Post anterior':'Post mais recente'}" aria-label="Título do post ${n+1}"><input id="e-l${n}" type="url" placeholder="Link (https://…)" aria-label="Link do post ${n+1}"></div>`).join('');
 let wallDb=null;
 const fmtD=d=>{const x=new Date(d);return isNaN(x)?'':x.toLocaleDateString('pt-BR',{day:'numeric',month:'short'})};
 const WEB=!window.claude?.use&&/^https?:$/.test(location.protocol);
@@ -465,15 +460,8 @@ if(WEB){
  fetch('/molduras.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(j?.items)applyWall(j.items)}).catch(()=>{});
 }
 if(window.claude?.use){
- window.claude.use('db').then(d=>{if(!d)return;wallDb=d;d.doc('substack/feed').onSnapshot(sn=>{const it=sn.exists?(sn.data().items||[]).filter(x=>x&&x.t):[];if(it.length)drawNews(it.map(x=>({t:String(x.t),d:fmtD(x.date),r:x.r?String(x.r):'',link:String(x.link||'')})),true);else drawNews(S,false)},()=>{});d.doc('parede/posts').onSnapshot(sn=>{const it=sn.exists?(sn.data().items||[]):[];applyWall(it);if(!$('ed').open)order.forEach((_,n)=>{$('e-t'+n).value=it[n]?.t||'';$('e-l'+n).value=it[n]?.l||''})},()=>{})}).catch(()=>{});
- window.claude.use('user').then(async u=>{if(u&&await u.canEdit().catch(()=>false))$('ed-wrap').hidden=false}).catch(()=>{});
+ window.claude.use('db').then(d=>{if(!d)return;wallDb=d;d.doc('substack/feed').onSnapshot(sn=>{const it=sn.exists?(sn.data().items||[]).filter(x=>x&&x.t):[];if(it.length)drawNews(it.map(x=>({t:String(x.t),d:fmtD(x.date),r:x.r?String(x.r):'',link:String(x.link||'')})),true);else drawNews(S,false)},()=>{});d.doc('parede/posts').onSnapshot(sn=>{const it=sn.exists?(sn.data().items||[]):[];applyWall(it)},()=>{})}).catch(()=>{});
 }
-$('ed-form').addEventListener('submit',async e=>{e.preventDefault();if(!wallDb){$('ed-st').textContent='Não foi possível salvar agora.';return}
- const items=order.map((_,n)=>({t:$('e-t'+n).value.trim(),l:$('e-l'+n).value.trim()}));
- if(items.some(x=>x.l&&!/^https:\/\//.test(x.l))){$('ed-st').textContent='Os links precisam começar com https://';return}
- $('ed-save').disabled=true;$('ed-st').textContent='Salvando…';
- try{await wallDb.doc('parede/posts').set({items,at:Date.now()});$('ed-st').textContent='Molduras atualizadas.'}catch(err){$('ed-st').textContent='Não deu para salvar. Só quem edita o site pode mudar as molduras.'}
- $('ed-save').disabled=false});
 const M={posts:[],f:'Todas'},MT=['Todas','Opinião','Ideia','Comentário','Pedido de ajuda'];
 const drawMural=()=>{
  $('f-mural').innerHTML=MT.map(t=>`<button class="chip" data-x="${t}" aria-pressed="${M.f===t}">${t}</button>`).join('');
